@@ -21,9 +21,18 @@
   <button type="button" id="mode" aria-label="블랙, 화이트 버전 전환">블랙</button>
 </div></nav>
 
+<!-- 프로젝트마다 뜻이 담긴 선 그림. 온글은 실제 점자 "온글"(온, ㄱ, 을) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-orbit" viewBox="-2 -4 118 46"><path pathLength="1" d="M44 20a10 10 0 1 0 20 0a10 10 0 1 0-20 0"/><path pathLength="1" d="M41 25C22 34 10 37 9 33C7 26 32 11 58 5C82-1 100 0 99 6C98 12 84 20 66 26"/><circle cx="99" cy="6" r="4.5" fill="var(--pop)" stroke="none"/></symbol>
+  <symbol id="i-ongeul" viewBox="-2 -4 118 46"><circle cx="6" cy="8" r="4" fill="var(--pop)" stroke="none"/><circle cx="6" cy="20" r="4" fill="var(--pop)" stroke="none"/><circle cx="6" cy="32" r="4" fill="var(--pop)" stroke="none"/><circle cx="17" cy="8" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="17" cy="20" r="4" fill="var(--pop)" stroke="none"/><circle cx="17" cy="32" r="4" fill="var(--pop)" stroke="none"/><circle cx="37" cy="8" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="37" cy="20" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="37" cy="32" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="48" cy="8" r="4" fill="var(--pop)" stroke="none"/><circle cx="48" cy="20" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="48" cy="32" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="68" cy="8" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="68" cy="20" r="4" fill="var(--pop)" stroke="none"/><circle cx="68" cy="32" r="4" fill="var(--pop)" stroke="none"/><circle cx="79" cy="8" r="4" fill="var(--pop)" stroke="none"/><circle cx="79" cy="20" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="79" cy="32" r="4" fill="var(--pop)" stroke="none"/></symbol>
+  <symbol id="i-presend" viewBox="-2 -4 118 46"><path pathLength="1" d="M4 9H70"/><path pathLength="1" d="M4 31H24"/><rect x="34" y="22" width="52" height="18" rx="4" fill="var(--pop)" stroke="none"/><path pathLength="1" d="M96 31H112"/></symbol>
+  <symbol id="i-db" viewBox="-2 -4 118 46"><path pathLength="1" d="M4 9L10 15L20 3" stroke="var(--pop)"/><path pathLength="1" d="M32 10H100"/><path pathLength="1" d="M4 31L10 37L20 25" stroke="var(--pop)"/><path pathLength="1" d="M32 32H80"/></symbol>
+  <symbol id="i-guider" viewBox="-2 -4 118 46"><path pathLength="1" d="M8 2H76Q80 2 80 6V34Q80 38 76 38H8Q4 38 4 34V6Q4 2 8 2Z"/><path pathLength="1" d="M4 11H80"/><path pathLength="1" d="M52 18L58 37L63 30L71 28Z" stroke="var(--pop)"/></symbol>
+</svg>
+
 <main>
 <section class="hero home" id="home"><div class="wrap">
-  <div class="hd"><h1>AI와 함께<br>혁신적인 서비스를 향해</h1><img src="img/photo.webp" width="520" height="689" alt="정찬영 증명사진"></div>
+  <div class="hd"><h1><span class="ln">AI와 함께</span> <span class="ln">혁신적인 서비스를 <span class="go">향해<svg viewBox="0 0 285 100" aria-hidden="true"><path pathLength="1" d="M4 92C90 84 165 90 205 84C238 79 258 58 272 22"/><path class="tip" pathLength="1" d="M249 34L272 22L278 47"/></svg></span></span></h1><img src="img/photo.webp" width="520" height="689" alt="정찬영 증명사진"></div>
   <div class="two">
     <div><p class="who">홍익대학교 소프트웨어융합학과 정찬영입니다.</p>
       <p>판단이 필요한 순간에 다음 단계를 향해 길을 찾고 나아가는 풀스택 개발자입니다.</p>
@@ -42,11 +51,11 @@
 <section class="sec home" id="projects"><div class="wrap rail">
   <h2>프로젝트</h2>
   <ul class="rows">
-    <li><a href="#presend"><div class="nm"><h3>PreSend Guard</h3><span>2026.01–12</span></div><div class="ds"><p>생성형 AI에 보내기 직전에 개인정보를 찾아 알리는 메타버스 프로젝트</p><p class="aw">ACK 2026 논문 등재</p><p class="tk">React, Spring Boot, MySQL, KPF-BERT-NER</p></div><img src="img/presend.webp" width="1600" height="659" alt=""></a></li>
-    <li><a href="#guider"><div class="nm"><h3>Guider</h3><span>2026.07–11</span></div><div class="ds"><p>웹페이지에서 눌러야 할 곳을 AI가 찾아 표시하는 크롬 확장 프로그램</p><p class="aw">세종 AX 해커톤 최우수상</p><p class="tk">React, Node.js, Redis, Claude API</p></div><img src="img/guider-main.webp" width="1600" height="853" alt=""></a></li>
-    <li><a href="#ongeul"><div class="nm"><h3>온글</h3><span>2026.08–10</span></div><div class="ds"><p>스캔한 책을 시각장애인용 DAISY 자료로 바꾸고 검수하는 Windows 앱</p><p class="aw">교내 창의융합 캡스톤디자인 경진대회 우수상</p><p class="tk">C#, WPF, Python, FastAPI, CLOVA OCR</p></div><img src="img/ongeul-review.webp" width="1600" height="1000" alt=""></a></li>
-    <li><a href="#orbit"><div class="nm"><h3>Orbit Guide</h3><span>2026.11</span></div><div class="ds"><p>의사가 없는 우주에서 비행사가 몸 상태를 확인하고 동료를 돕도록 안내하는 3D 건강 가이드</p><p class="aw">NASA Space Apps Seoul 2026 Honorable Mention</p><p class="tk">JavaScript, three.js, Vosk</p></div><img src="img/orbit-body.webp" width="1600" height="1000" alt=""></a></li>
-    <li><a href="#db"><div class="nm"><h3>장학·졸업 요건 진단</h3><span>2026.11–12</span></div><div class="ds"><p>성적을 붙여 넣으면 장학금 자격과 졸업 요건을 판정하는 데이터베이스 프로젝트</p><p class="aw">판정 쿼리 11.8초에서 0.03초로 단축</p><p class="tk">Python, Flask, MySQL 8</p></div><img src="img/db-home.webp" width="1600" height="1000" alt=""></a></li>
+    <li><a href="#presend"><div class="nm"><svg class="ic" aria-hidden="true"><use href="#i-presend"/></svg><h3>PreSend Guard</h3><span>2026.01–12</span></div><div class="ds"><p>생성형 AI에 보내기 직전에 개인정보를 찾아 알리는 메타버스 프로젝트</p><p class="aw">ACK 2026 논문 등재</p><p class="tk">React, Spring Boot, MySQL, KPF-BERT-NER</p></div><img src="img/presend.webp" width="1600" height="659" alt=""></a></li>
+    <li><a href="#guider"><div class="nm"><svg class="ic" aria-hidden="true"><use href="#i-guider"/></svg><h3>Guider</h3><span>2026.07–11</span></div><div class="ds"><p>웹페이지에서 눌러야 할 곳을 AI가 찾아 표시하는 크롬 확장 프로그램</p><p class="aw">세종 AX 해커톤 최우수상</p><p class="tk">React, Node.js, Redis, Claude API</p></div><img src="img/guider-main.webp" width="1600" height="853" alt=""></a></li>
+    <li><a href="#ongeul"><div class="nm"><svg class="ic" aria-hidden="true"><use href="#i-ongeul"/></svg><h3>온글</h3><span>2026.08–10</span></div><div class="ds"><p>스캔한 책을 시각장애인용 DAISY 자료로 바꾸고 검수하는 Windows 앱</p><p class="aw">교내 창의융합 캡스톤디자인 경진대회 우수상</p><p class="tk">C#, WPF, Python, FastAPI, CLOVA OCR</p></div><img src="img/ongeul-review.webp" width="1600" height="1000" alt=""></a></li>
+    <li><a href="#orbit"><div class="nm"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg><h3>Orbit Guide</h3><span>2026.11</span></div><div class="ds"><p>의사가 없는 우주에서 비행사가 몸 상태를 확인하고 동료를 돕도록 안내하는 3D 건강 가이드</p><p class="aw">NASA Space Apps Seoul 2026 Honorable Mention</p><p class="tk">JavaScript, three.js, Vosk</p></div><img src="img/orbit-body.webp" width="1600" height="1000" alt=""></a></li>
+    <li><a href="#db"><div class="nm"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg><h3>장학·졸업 요건 진단</h3><span>2026.11–12</span></div><div class="ds"><p>성적을 붙여 넣으면 장학금 자격과 졸업 요건을 판정하는 데이터베이스 프로젝트</p><p class="aw">판정 쿼리 11.8초에서 0.03초로 단축</p><p class="tk">Python, Flask, MySQL 8</p></div><img src="img/db-home.webp" width="1600" height="1000" alt=""></a></li>
   </ul>
 </div></section>
 
@@ -61,12 +70,12 @@
 
 <section class="sec home life" id="life"><div class="wrap rail">
   <h2>이력</h2>
-  <ul>
-    <li><span>2022.03–현재</span><div><b>홍익대학교</b><p>소프트웨어융합학과 재학</p></div></li>
-    <li><span>2025.04–07</span><div><b>코드클럽 찾아가는 SW 교육기부단</b><p>코드클럽한국위원회</p></div></li>
-    <li><span>2026.06–현재</span><div><b>멀티모달 AX 마케팅 캠프</b><p>홍익대학교 일경험 과정</p></div></li>
-    <li><span>2026.07–현재</span><div><b>Temp0.7</b><p>홍익대학교 AI·데이터 동아리 운영진, 풀스택 분과 팀장</p></div></li>
-    <li><span>2026.08.28</span><div><b>데이터분석준전문가(ADsP)</b><p>한국데이터산업진흥원</p></div></li>
+  <ul class="road">
+    <li style="--x:80%"><i aria-hidden="true"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M32.0 50C32.0 72 26 88 20 100"/></svg></i><span>2022.03–현재</span><div><b>홍익대학교</b><p>소프트웨어융합학과 재학</p></div></li>
+    <li style="--x:20%"><i aria-hidden="true"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M20 0C4 30 4 70 20 100"/></svg></i><span>2025.04–07</span><div><b>코드클럽 찾아가는 SW 교육기부단</b><p>코드클럽한국위원회</p></div></li>
+    <li style="--x:80%"><i aria-hidden="true"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M20 0C36 30 36 70 20 100"/></svg></i><span>2026.06–현재</span><div><b>멀티모달 AX 마케팅 캠프</b><p>홍익대학교 일경험 과정</p></div></li>
+    <li style="--x:20%"><i aria-hidden="true"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M20 0C4 30 4 70 20 100"/></svg></i><span>2026.07–현재</span><div><b>Temp0.7</b><p>홍익대학교 AI·데이터 동아리 운영진, 풀스택 분과 팀장</p></div></li>
+    <li style="--x:80%"><i aria-hidden="true"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M20 0C26 12 32.0 28 32.0 50"/></svg></i><span>2026.08.28</span><div><b>데이터분석준전문가(ADsP)</b><p>한국데이터산업진흥원</p></div></li>
   </ul>
 </div></section>
 <section class="sec home life" id="skills"><div class="wrap rail">
@@ -82,7 +91,7 @@
 
 <section class="pj" id="orbit"><div class="wrap">
   <header>
-    <h2><small>NASA Space Apps Seoul 2026, Honorable Mention</small>Orbit Guide</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg><small>NASA Space Apps Seoul 2026, Honorable Mention</small>Orbit Guide</h2>
     <p>의사가 없는 우주에서 비행사가 몸 상태를 확인하고, 응급 상황에서 동료를 도울 수 있게 안내하는 3D 건강 가이드입니다.</p>
   </header>
   <figure class="main"><div class="shot"><button type="button"><img src="img/orbit-body.webp" width="1600" height="1000" alt="3D 인체 모형의 폐가 노란색으로 빛나고, 혈중 산소가 주의 단계임을 알려 주는 내 몸 화면"></button></div>
@@ -103,7 +112,7 @@
 
 <section class="pj" id="ongeul"><div class="wrap">
   <header>
-    <h2><small>2026 교내 창의융합 캡스톤디자인 경진대회 우수상</small>온글</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-ongeul"/></svg><small>2026 교내 창의융합 캡스톤디자인 경진대회 우수상</small>온글</h2>
     <p>스캔한 책을 시각장애인용 전자책인 DAISY 자료로 바꾸고, 사람이 결과를 검수하도록 돕는 Windows 앱입니다.</p>
   </header>
   <figure class="main"><div class="shot"><button type="button"><img loading="lazy" src="img/ongeul-review.webp" width="1600" height="1000" alt="왼쪽에 인식 결과, 오른쪽에 원본이 놓이고 같은 문단이 노란색으로 강조된 검수 화면"></button></div>
@@ -126,7 +135,7 @@
 
 <section class="pj" id="presend"><div class="wrap">
   <header>
-    <h2><small>메타버스 프로젝트, ACK 2026 논문 등재</small>PreSend Guard</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-presend"/></svg><small>메타버스 프로젝트, ACK 2026 논문 등재</small>PreSend Guard</h2>
     <p>생성형 AI에 글을 보내기 직전에 개인정보를 찾아 알리고, 어떻게 보낼지 사용자가 고르게 하는 시스템입니다.</p>
   </header>
   <div class="try">
@@ -152,7 +161,7 @@
 
 <section class="pj" id="db"><div class="wrap">
   <header>
-    <h2><small>데이터베이스 프로젝트</small>장학·졸업 요건 진단</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg><small>데이터베이스 프로젝트</small>장학·졸업 요건 진단</h2>
     <p>클래스룸 성적을 붙여 넣으면 장학금 자격과 졸업 요건을 채웠는지 판정해 주는 웹사이트입니다.</p>
   </header>
   <div class="fast">
@@ -178,7 +187,7 @@
 
 <section class="pj" id="guider"><div class="wrap">
   <header>
-    <h2><small>2026 세종 AX 해커톤 최우수상</small>Guider</h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-guider"/></svg><small>2026 세종 AX 해커톤 최우수상</small>Guider</h2>
     <p>“성적은 어디서 확인해?”라고 물으면, AI가 지금 보는 웹페이지에서 눌러야 할 곳을 찾아 표시하는 크롬 확장 프로그램입니다.</p>
   </header>
   <figure class="main"><div class="shot"><button type="button"><img loading="lazy" src="img/guider-main.webp" width="1600" height="853" alt="정부24 화면에서 주민등록등본을 떼는 순서를 1번, 2번으로 짚어 주는 Guider 소개 그림"></button></div><figcaption>해커톤 부스 포스터에 쓴 소개 그림</figcaption></figure>
@@ -214,11 +223,18 @@
     if(d)scrollTo(0,0);else if(t&&t.id!=='home')t.scrollIntoView();else scrollTo(0,0)};
   addEventListener('hashchange',go);go();
 
-  const root=document.documentElement,mb=$('mode'),name=()=>mb.textContent=root.dataset.mode==='dark'?'화이트':'블랙';
-  mb.onclick=()=>{root.dataset.mode=root.dataset.mode==='dark'?'light':'dark';name();try{localStorage.setItem('mode',root.dataset.mode)}catch{}};name();
+  const root=document.documentElement,mb=$('mode'),name=()=>mb.textContent=root.dataset.mode==='dark'?'화이트':'블랙',
+    flip=()=>{root.dataset.mode=root.dataset.mode==='dark'?'light':'dark';name();try{localStorage.setItem('mode',root.dataset.mode)}catch{}};
+  mb.onclick=()=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(flip):flip();name();
   document.querySelectorAll('.shot button').forEach(b=>{const m=b.firstElementChild;b.setAttribute('aria-label','크게 보기: '+m.alt);
     b.onclick=()=>{$('big').src=m.src;$('big').alt=m.alt;$('big').className=m.height>m.width?'tall':'';z.showModal()}});
   z.onclick=e=>{if(e.target===z)z.close()};
+
+  // 스크롤해서 화면에 들어온 요소를 하나씩 띄운다. 움직임 줄이기 설정에서는 그대로 보인다
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const io=new IntersectionObserver(es=>{let n=0;for(const {isIntersecting:v,target:e} of es)if(v){io.unobserve(e);
+      e.style.transitionDelay=n+++'00ms';e.classList.add('in');setTimeout(()=>{e.classList.remove('rv','in');e.style.transitionDelay=''},1600)}},{rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.rail>h2,.rows li,.certs figure,.life li,.pj header,.pj figure,.pj .facts>div,.flow li,.try,.fast,.nums>*').forEach(e=>{e.classList.add('rv');io.observe(e)})}
 
   // PreSend Guard 체험판: 논문 표 1, 표 2의 점수와 3.4절 마스킹 규칙
   const st=s=>s.replace(/\d/g,'*');
