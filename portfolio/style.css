@@ -175,3 +175,5 @@ footer p{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){
  .rv .ic{stroke-dasharray:1;stroke-dashoffset:1}.rv.in .ic{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s .2s ease-out}
 }
+/* 휴대폰: 이름과 전환 버튼을 첫 줄, 메뉴를 둘째 줄에 둔다 */
+@media(max-width:620px){html{scroll-padding-top:108px}.top .wrap{flex-wrap:wrap;gap:0 20px;padding-top:6px}.top button{order:1}.top .me{flex:1 0 auto;padding:10px 0}.top .me~a{order:2}.top .me~button{margin-left:auto}.top .wrap::after{content:"";order:1;flex-basis:100%}.top .me~a{padding:8px 0 12px}}
