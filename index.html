@@ -1,345 +1,257 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <title>JCY's Portfolio</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-    
-    <style>
-        body {
-            font-family: 'Inter', 'Lato', sans-serif;
-            line-height: 1.8;
-            color: #333;
-        }
-        h2 {
-            font-size: 28px;
-            text-transform: uppercase;
-            color: #636566;
-            font-weight: 700;
-            margin-bottom: 30px;
-        }
-        /* Navbar Custom */
-        .navbar {
-            margin-bottom: 0;
-            background-color: rgba(255, 255, 255, 0.95);
-            z-index: 9999;
-            border: 0;
-            font-size: 12px !important;
-            line-height: 1.42857143 !important;
-            letter-spacing: 2px;
-            border-bottom: 1px solid #eee;
-            transition: all 0.7s;
-        }
-        /* 1. 네비게이션 메뉴 기본 스타일 및 애니메이션 준비 */
-        .navbar-nav li a {
-            position: relative;
-            transition: color 0.3s ease;
-            font-weight: 600;
-        }
-
-        /* 2. 마우스를 올렸을 때 글자색 변경 */
-        .navbar-nav li a:hover {
-            color: #494a4b !important; /* 찬영님이 정하신 진한 회색 */
-            background-color: transparent !important;
-        }
-        /* 3. 마우스를 올렸을 때 아래에서 선이 나타나는 효과 (선택 사항) */
-        .navbar-nav li a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            display: block;
-            margin-top: 5px;
-            right: 0;
-            background: #494a4b; /* 선 색상 */
-            transition: width 0.3s ease;
-            -webkit-transition: width 0.3s ease;
-        }
-
-        .navbar-nav li a:hover::after {
-            width: 80%; /* 선이 메뉴 글자 길이의 80%만큼 길어짐 */
-            left: 10%;
-        }
-        /* Jumbotron */
-        .jumbotron {
-            background: #aeb0b2; /* 브라우저 미지원 대비 배경색 */
-            background: linear-gradient(to bottom, #aeb0b2 0%, #494a4b 100%);
-            color: #fff;
-            padding: 150px 25px;
-            font-family: 'Montserrat', sans-serif;
-        }
-        /* 부트스트랩 기본 파란색 버튼을 내 스타일로 덮어쓰기 */
-        .btn-primary {
-            background-color: #494a4b !important; /* 진한 회색 */
-            border: none !important;
-            padding: 10px 25px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-        }
-
-        /* 마우스를 올렸을 때 효과 */
-        .btn-primary:hover {
-        background-color: #131313 !important; /* 연한 회색 */
-        color: #f8f9fa !important;
-        transform: translateY(-3px); /* 위로 살짝 들리는 효과 */
-        box-shadow: 0 5px 15px rgba(243, 241, 241, 0.91);
-        }
-        /* Section Padding */
-        .container-fluid {
-            padding: 80px 50px;
-        }
-        .bg-grey {
-            background-color: #f8f9fa;
-        }
-        /* Profile Image */
-        .profile-img {
-            width: 280px;
-            height: 280px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 10px solid rgba(255,255,255,0.8);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-        }
-        /* Project Cards */
-        .thumbnail {
-            padding: 0;
-            border: none;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-        }
-        .thumbnail:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-        .thumbnail img {
-            width: 100%;
-            height: 200px;
-            /* 비율을 유지하면서 꽉 채우되, 중심을 잘 맞춤 */
-            object-fit: contain;
-            object-position: center;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정찬영 포트폴리오</title>
+<meta name="claude:search" content="소프트웨어융합학과 학생 정찬영의 개인 포트폴리오 웹사이트입니다. 첫 화면에서 프로젝트 목록, 수상, 이력, 기술을 보고, 프로젝트를 누르면 상세 화면이 열립니다. 블랙과 화이트 버전을 전환할 수 있고, 개인정보 마스킹 체험판이 있습니다. Minimal personal developer portfolio site.">
+<link rel="preload" href="fonts/pretendard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+{ // 저장한 선택, 보는 곳의 테마, 기기 설정 순으로 첫 버전을 정한다
+  const d=document.documentElement;let m;try{m=localStorage.getItem('mode')}catch{}
+  d.dataset.mode=m||d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 }
-        .thumbnail h3 {
-            font-size: 18px;
-            margin-top: 20px;
-        }
-        /* Skill Icons */
-        .logo-small {
-            color: #636566;
-            font-size: 45px;
-            margin-bottom: 15px;
-        }
-        /* Contact Form */
-        .form-control {
-            border-radius: 5px;
-            border: 1px solid #ddd;
-            padding: 15px;
-            height: auto;
-        }
-        /* Animations */
-        .slideanim { visibility:hidden; }
-        .slide {
-            animation-name: slide;
-            -webkit-animation-name: slide;
-            animation-duration: 1s;
-            -webkit-animation-duration: 1s;
-            visibility: visible;
-        }
-        @keyframes slide {
-            0% { opacity: 0; transform: translateY(70%); } 
-            100% { opacity: 1; transform: translateY(0%); }
-        }
-    </style>
+</script>
 </head>
-<body id="myPage" data-spy="scroll" data-target=".navbar" data-offset="60">
+<body>
+<nav class="top" aria-label="주요 메뉴"><div class="wrap">
+  <a class="me" href="#home">JCY's HOMEPAGE</a><a href="#projects">프로젝트</a><a href="#awards">수상</a><a href="#life">이력</a><a href="#skills">기술</a><a href="#contact">연락</a>
+  <button type="button" id="mode" aria-label="블랙, 화이트 버전 전환">블랙</button>
+</div></nav>
 
-<nav class="navbar navbar-default navbar-fixed-top">
-    <div class="container">
-        <div class="navbar-header">
-            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-            <a class="navbar-brand" href="#myPage">JCY's HOMEPAGE</a>
-        </div>
-        <div class="collapse navbar-collapse" id="myNavbar">
-            <ul class="nav navbar-nav navbar-right">
-                <li><a href="#about">ABOUT</a></li>
-                <li><a href="#skills">SKILLS</a></li>
-                <li><a href="#portfolio">PROJECTS</a></li>
-                <li><a href="#contact">CONTACT</a></li>
-                <li><a href="https://github.com/Painless-Bot" target="_blank"><span class="glyphicon glyphicon-link"></span>GITHUB </a></li>
-            </ul>
-        </div>
+<!-- 프로젝트마다 뜻이 담긴 선 그림. 온글은 실제 점자 "온글"(온, ㄱ, 을) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-orbit" viewBox="-2 -4 118 46"><path pathLength="1" d="M44 20a10 10 0 1 0 20 0a10 10 0 1 0-20 0"/><path pathLength="1" d="M41 25C22 34 10 37 9 33C7 26 32 11 58 5C82-1 100 0 99 6C98 12 84 20 66 26"/><circle cx="99" cy="6" r="4.5" fill="var(--pop)" stroke="none"/></symbol>
+  <symbol id="i-ongeul" viewBox="-2 -4 118 46"><circle cx="6" cy="8" r="4" fill="var(--pop)" stroke="none"/><circle cx="6" cy="20" r="4" fill="var(--pop)" stroke="none"/><circle cx="6" cy="32" r="4" fill="var(--pop)" stroke="none"/><circle cx="17" cy="8" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="17" cy="20" r="4" fill="var(--pop)" stroke="none"/><circle cx="17" cy="32" r="4" fill="var(--pop)" stroke="none"/><circle cx="37" cy="8" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="37" cy="20" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="37" cy="32" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="48" cy="8" r="4" fill="var(--pop)" stroke="none"/><circle cx="48" cy="20" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="48" cy="32" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="68" cy="8" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="68" cy="20" r="4" fill="var(--pop)" stroke="none"/><circle cx="68" cy="32" r="4" fill="var(--pop)" stroke="none"/><circle cx="79" cy="8" r="4" fill="var(--pop)" stroke="none"/><circle cx="79" cy="20" r="1.6" fill="currentColor" stroke="none" opacity=".45"/><circle cx="79" cy="32" r="4" fill="var(--pop)" stroke="none"/></symbol>
+  <symbol id="i-presend" viewBox="-2 -4 118 46"><path pathLength="1" d="M4 9H70"/><path pathLength="1" d="M4 31H24"/><rect x="34" y="22" width="52" height="18" rx="4" fill="var(--pop)" stroke="none"/><path pathLength="1" d="M96 31H112"/></symbol>
+  <symbol id="i-db" viewBox="-2 -4 118 46"><path pathLength="1" d="M4 9L10 15L20 3" stroke="var(--pop)"/><path pathLength="1" d="M32 10H100"/><path pathLength="1" d="M4 31L10 37L20 25" stroke="var(--pop)"/><path pathLength="1" d="M32 32H80"/></symbol>
+  <symbol id="i-guider" viewBox="-2 -4 118 46"><path pathLength="1" d="M8 2H76Q80 2 80 6V34Q80 38 76 38H8Q4 38 4 34V6Q4 2 8 2Z"/><path pathLength="1" d="M4 11H80"/><path pathLength="1" d="M52 18L58 37L63 30L71 28Z" stroke="var(--pop)"/></symbol>
+</svg>
+
+<main>
+<section class="hero home" id="home"><div class="wrap">
+  <div class="hd"><h1><span class="ln">AI와 함께</span> <span class="ln">혁신적인 서비스를 <span class="go">향해<svg viewBox="0 0 285 100" aria-hidden="true"><path pathLength="1" d="M4 92C90 84 165 90 205 84C238 79 258 58 272 22"/><path class="tip" pathLength="1" d="M249 34L272 22L278 47"/></svg></span></span></h1><img src="img/photo.webp" width="520" height="689" alt="정찬영 증명사진"></div>
+  <div class="two">
+    <div><p class="who">홍익대학교 소프트웨어융합학과 정찬영입니다.</p>
+      <p>판단이 필요한 순간에 다음 단계를 향해 길을 찾고 나아가는 풀스택 개발자입니다.</p>
+      <p>화면에서 멈추지 않고, 그 판단을 뒷받침하는 근거를 정리하며 함께 설계합니다.</p>
+      <div class="links"><a class="fill" href="#projects">프로젝트 보기</a><a href="mailto:bitty20030822@gmail.com">메일 보내기</a><a href="https://github.com/Painless-Bot">GitHub</a></div></div>
+    <dl>
+      <div><dt>ACK 2026 논문 등재</dt><dd>PreSend Guard</dd></div>
+      <div><dt>세종 AX 해커톤 최우수상</dt><dd>Guider</dd></div>
+      <div><dt>교내 캡스톤디자인 우수상</dt><dd>온글</dd></div>
+      <div><dt>NASA Space Apps Honorable Mention</dt><dd>Orbit Guide</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<!-- 프로젝트를 추가하려면 아래 목록에 li 하나, 뒤쪽 상세 화면에 section.pj 하나를 복사하면 됩니다. -->
+<section class="sec home" id="projects"><div class="wrap rail">
+  <h2>프로젝트</h2>
+  <ul class="rows">
+    <li><a href="#presend"><div class="nm"><svg class="ic" aria-hidden="true"><use href="#i-presend"/></svg><h3>PreSend Guard</h3><span>2026.01–12</span></div><div class="ds"><p>생성형 AI에 보내기 직전에 개인정보를 찾아 알리는 메타버스 프로젝트</p><p class="aw">ACK 2026 논문 등재</p><p class="tk">React, Spring Boot, MySQL, KPF-BERT-NER</p></div><img src="img/presend.webp" width="1600" height="659" alt=""></a></li>
+    <li><a href="#guider"><div class="nm"><svg class="ic" aria-hidden="true"><use href="#i-guider"/></svg><h3>Guider</h3><span>2026.07–11</span></div><div class="ds"><p>웹페이지에서 눌러야 할 곳을 AI가 찾아 표시하는 크롬 확장 프로그램</p><p class="aw">세종 AX 해커톤 최우수상</p><p class="tk">React, Node.js, Redis, Claude API</p></div><img src="img/guider-main.webp" width="1600" height="853" alt=""></a></li>
+    <li><a href="#ongeul"><div class="nm"><svg class="ic" aria-hidden="true"><use href="#i-ongeul"/></svg><h3>온글</h3><span>2026.08–10</span></div><div class="ds"><p>스캔한 책을 시각장애인용 DAISY 자료로 바꾸고 검수하는 Windows 앱</p><p class="aw">교내 창의융합 캡스톤디자인 경진대회 우수상</p><p class="tk">C#, WPF, Python, FastAPI, CLOVA OCR</p></div><img src="img/ongeul-review.webp" width="1600" height="1000" alt=""></a></li>
+    <li><a href="#orbit"><div class="nm"><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg><h3>Orbit Guide</h3><span>2026.11</span></div><div class="ds"><p>의사가 없는 우주에서 비행사가 몸 상태를 확인하고 동료를 돕도록 안내하는 3D 건강 가이드</p><p class="aw">NASA Space Apps Seoul 2026 Honorable Mention</p><p class="tk">JavaScript, three.js, Vosk</p></div><img src="img/orbit-body.webp" width="1600" height="1000" alt=""></a></li>
+    <li><a href="#db"><div class="nm"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg><h3>장학·졸업 요건 진단</h3><span>2026.11–12</span></div><div class="ds"><p>성적을 붙여 넣으면 장학금 자격과 졸업 요건을 판정하는 데이터베이스 프로젝트</p><p class="aw">판정 쿼리 11.8초에서 0.03초로 단축</p><p class="tk">Python, Flask, MySQL 8</p></div><img src="img/db-home.webp" width="1600" height="1000" alt=""></a></li>
+  </ul>
+</div></section>
+
+<section class="sec home" id="awards"><div class="wrap rail">
+  <h2>수상</h2>
+  <div class="certs">
+    <figure><div class="shot"><button type="button"><img loading="lazy" src="img/award-guider.webp" width="328" height="477" alt="세종 AX 해커톤 최우수상 상장"></button></div><figcaption><b>최우수상</b><span>세종 AX 해커톤, SW·UI/UX 융합 서비스 개발</span><span>(재)세종테크노파크, 2026.08.17</span><a href="#guider">Guider</a></figcaption></figure>
+    <figure><div class="shot"><button type="button"><img loading="lazy" src="img/award-ongeul.webp" width="1100" height="1534" alt="2026 교내 창의융합 캡스톤디자인 경진대회 우수상 상장"></button></div><figcaption><b>우수상</b><span>2026 교내 창의융합 캡스톤디자인 경진대회</span><span>홍익대학교 세종공학교육혁신센터, 2026.10.20</span><a href="#ongeul">온글</a></figcaption></figure>
+    <figure><div class="shot"><button type="button"><img loading="lazy" src="img/award-orbit.webp" width="1100" height="1496" alt="NASA Space Apps Seoul 2026 Honorable Mention 상장"></button></div><figcaption><b>Honorable Mention</b><span>NASA Space Apps Seoul 2026</span><span>2026.11.14–15</span><a href="#orbit">Orbit Guide</a> <a href="https://nasaspaceappskr.org/2026/ko/hall-of-fame/honorable-mentions/" style="margin-left:16px">수상작 페이지</a></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec home life" id="life"><div class="wrap rail">
+  <h2>이력</h2>
+  <ul class="road">
+    <li style="--x:80%"><i aria-hidden="true"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M32.0 50C32.0 72 26 88 20 100"/></svg></i><span>2022.03–현재</span><div><b>홍익대학교</b><p>소프트웨어융합학과 재학</p></div></li>
+    <li style="--x:20%"><i aria-hidden="true"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M20 0C4 30 4 70 20 100"/></svg></i><span>2025.04–07</span><div><b>코드클럽 찾아가는 SW 교육기부단</b><p>코드클럽한국위원회</p></div></li>
+    <li style="--x:80%"><i aria-hidden="true"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M20 0C36 30 36 70 20 100"/></svg></i><span>2026.06–현재</span><div><b>멀티모달 AX 마케팅 캠프</b><p>홍익대학교 일경험 과정</p></div></li>
+    <li style="--x:20%"><i aria-hidden="true"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M20 0C4 30 4 70 20 100"/></svg></i><span>2026.07–현재</span><div><b>Temp0.7</b><p>홍익대학교 AI·데이터 동아리 운영진, 풀스택 분과 팀장</p></div></li>
+    <li style="--x:80%"><i aria-hidden="true"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><path d="M20 0C26 12 32.0 28 32.0 50"/></svg></i><span>2026.08.28</span><div><b>데이터분석준전문가(ADsP)</b><p>한국데이터산업진흥원</p></div></li>
+  </ul>
+</div></section>
+<section class="sec home life" id="skills"><div class="wrap rail">
+  <h2>기술</h2>
+  <ul>
+    <li><span>프론트엔드</span><p>JavaScript, React, Vite, three.js, Recharts, 크롬 확장 프로그램(Manifest V3)</p></li>
+    <li><span>백엔드</span><p>Java 17, Spring Boot, Spring Security, JPA, Python, Flask, FastAPI, Node.js, Express</p></li>
+    <li><span>데이터베이스</span><p>MySQL 8, Oracle, Redis, ERD 설계와 정규화</p></li>
+    <li><span>AI, 기기</span><p>Claude API, CLOVA OCR, KPF-BERT-NER, Raspberry Pi 5</p></li>
+  </ul>
+  <p class="src">참여한 프로젝트에서 팀이 사용한 기술입니다.</p>
+</div></section>
+
+<section class="pj" id="orbit"><div class="wrap">
+  <header>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg><small>NASA Space Apps Seoul 2026, Honorable Mention</small>Orbit Guide</h2>
+    <p>의사가 없는 우주에서 비행사가 몸 상태를 확인하고, 응급 상황에서 동료를 도울 수 있게 안내하는 3D 건강 가이드입니다.</p>
+  </header>
+  <figure class="main"><div class="shot"><button type="button"><img src="img/orbit-body.webp" width="1600" height="1000" alt="3D 인체 모형의 폐가 노란색으로 빛나고, 혈중 산소가 주의 단계임을 알려 주는 내 몸 화면"></button></div>
+    <figcaption>평소보다 낮은 혈중 산소를 폐의 색으로 알리고, 왼쪽에 지금 할 일을 띄웁니다. 수치는 모의 데이터입니다.</figcaption></figure>
+  <div class="pair">
+    <figure><div class="shot"><button type="button"><img loading="lazy" src="img/orbit-home.webp" width="1600" height="1000" alt="몸 상태 확인, 데일리 체크리스트, 응급 가이드로 들어가는 홈 화면"></button></div><figcaption>홈 화면</figcaption></figure>
+    <figure><div class="shot"><button type="button"><img loading="lazy" src="img/orbit-sos.webp" width="1600" height="1000" alt="예, 아니요 질문으로 상황을 찾는 응급 가이드 화면"></button></div><figcaption>상황을 모를 때는 예, 아니요 질문으로 응급 가이드를 찾습니다.</figcaption></figure>
+  </div>
+  <div class="facts">
+    <div><h3>문제</h3><p>화성에서는 지구와의 통신이 편도 최대 약 20분 걸립니다.</p><p>의학 교육을 받지 않은 비행사도 의료진의 답이 오기 전에 먼저 움직여야 합니다.</p></div>
+    <div><h3>해결</h3><ul><li>몸 상태를 평소값과 비교해 4단계로 표시</li><li>응급 가이드 11종을 단계별로 안내</li><li>인터넷 없이 작동하는 음성 명령</li><li>지구로 보낼 측정·조치 기록 정리</li></ul></div>
+    <div class="mine"><h3>나의 역할</h3><ul><li>전체 흐름을 빠르게 만들어 검증</li><li>저장소 개설과 초기 웹앱 구축</li><li>UI/UX 수정과 병합</li></ul></div>
+  </div>
+  <dl class="meta"><div><dt>기간</dt><dd>2026.11.14–15</dd></div><div><dt>팀</dt><dd>Temp0.7, 3명</dd></div><div><dt>기술</dt><dd>HTML, CSS, JavaScript, three.js, Vosk</dd></div><div><dt>AI 활용</dt><dd>코드와 문구 초안, 테스트에 Claude 사용</dd></div></dl>
+  <div class="links"><a href="https://painless-bot.github.io/Nasa_Temp0.7/">웹앱 열기</a><a href="https://painless-bot.github.io/Nasa_Temp0.7/Orbit-Guide-Pitch.pdf">발표 자료</a><a href="https://nasaspaceappskr.org/2026/ko/hall-of-fame/honorable-mentions/">수상작 페이지</a><a href="https://github.com/Painless-Bot/Nasa_Temp0.7">GitHub</a></div>
+  <nav class="next" aria-label="다른 프로젝트"><a href="#projects">프로젝트 목록</a><a href="#db">다음 프로젝트 <b>장학·졸업 요건 진단</b></a></nav>
+</div></section>
+
+<section class="pj" id="ongeul"><div class="wrap">
+  <header>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-ongeul"/></svg><small>2026 교내 창의융합 캡스톤디자인 경진대회 우수상</small>온글</h2>
+    <p>스캔한 책을 시각장애인용 전자책인 DAISY 자료로 바꾸고, 사람이 결과를 검수하도록 돕는 Windows 앱입니다.</p>
+  </header>
+  <figure class="main"><div class="shot"><button type="button"><img loading="lazy" src="img/ongeul-review.webp" width="1600" height="1000" alt="왼쪽에 인식 결과, 오른쪽에 원본이 놓이고 같은 문단이 노란색으로 강조된 검수 화면"></button></div>
+    <figcaption>검수 모드에서는 고른 문단의 위치를 원본에서 바로 짚어 줍니다. 검수 화면 재설계안의 웹 시제품입니다.</figcaption></figure>
+  <ol class="flow">
+    <li><b>PDF 넣기</b>스캔한 책을 불러옵니다.</li>
+    <li><b>유형별 인식</b>본문, 표, 수식, 악보마다 다른 모델로 읽습니다.</li>
+    <li class="on"><b>사람이 검수</b>신뢰도가 낮은 부분부터 원본과 비교합니다.</li>
+    <li><b>내보내기</b>DAISY3, DOCX, HWPX로 저장합니다.</li>
+  </ol>
+  <div class="facts">
+    <div><h3>문제</h3><p>표, 그래프, 수식, 악보는 OCR 정확도가 낮습니다.</p><p>비교적 간단한 책도 검수에 평균 1주일 이상 걸립니다.</p><p>세종시 점자도서관을 방문하며 시작한 프로젝트입니다.</p></div>
+    <div><h3>현재 상태</h3><p>PDF 인식부터 DAISY3 내보내기까지 구현했고, 테스트 PDF로 전자책 샘플을 만들었습니다.</p><p>외부 DAISY 표준 검증과 로그인 서버 연결은 남아 있습니다.</p></div>
+    <div class="mine"><h3>나의 역할</h3><ul><li>검수 화면을 읽기 중심으로 재설계</li><li>읽기 모드와 검수 모드 전환</li><li>스크린리더 이름과 키보드 이동</li><li>원본에서 해당 위치 강조</li></ul></div>
+  </div>
+  <dl class="meta"><div><dt>기간</dt><dd>2026.08–10</dd></div><div><dt>팀</dt><dd>Temp0.7, 6명</dd></div><div><dt>기술</dt><dd>C#, WPF, .NET 8, Python, FastAPI, CLOVA OCR, DocLayout-YOLO, Audiveris</dd></div><div><dt>AI 활용</dt><dd>화면 재설계에 Claude 사용</dd></div></dl>
+  <div class="links"><a href="https://github.com/MSDS-temp0-7/accessible-ocr">GitHub</a></div>
+  <nav class="next" aria-label="다른 프로젝트"><a href="#projects">프로젝트 목록</a><a href="#orbit">다음 프로젝트 <b>Orbit Guide</b></a></nav>
+</div></section>
+
+<section class="pj" id="presend"><div class="wrap">
+  <header>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-presend"/></svg><small>메타버스 프로젝트, ACK 2026 논문 등재</small>PreSend Guard</h2>
+    <p>생성형 AI에 글을 보내기 직전에 개인정보를 찾아 알리고, 어떻게 보낼지 사용자가 고르게 하는 시스템입니다.</p>
+  </header>
+  <div class="try">
+    <div>
+      <h3>직접 입력해 보세요</h3>
+      <p>논문의 정규표현식 규칙 중 주민등록번호, 전화번호, 카드번호만 옮긴 체험판입니다.</p><p>입력한 내용은 이 화면 밖으로 나가지 않습니다.</p>
+      <textarea id="pii" aria-label="AI에 보낼 문장" autocomplete="off" spellcheck="false">제 번호는 010-1234-5678이에요. 회의 일정 메일을 써 줘.</textarea>
+      <div class="chips"><button type="button" data-s="회의 자료 정리 좀 도와줘">개인정보 없음</button><button type="button" data-s="제 번호는 010-1234-5678이에요. 회의 일정 메일을 써 줘.">전화번호</button><button type="button" data-s="주민번호 901231-1234567입니다. 신청서를 채워 줘.">주민등록번호</button></div>
     </div>
-</nav>
+    <div class="out" id="out" aria-live="polite"><strong id="lv">주의</strong><p class="why" id="why"></p><div class="msk" id="msk"></div><p class="why" id="act"></p></div>
+  </div>
+  <figure class="main"><div class="shot"><button type="button"><img loading="lazy" src="img/presend.webp" width="1600" height="659" alt="스마트 글라스 그림이 있는 PreSend Guard 브랜딩 페이지 첫 화면"></button></div><figcaption>직접 만든 브랜딩 페이지</figcaption></figure>
+  <div class="facts">
+    <div><h3>탐지 방식</h3><ul><li>번호는 정규표현식으로 탐지</li><li>이름과 기관명은 한국어 NER로 탐지</li><li>원문은 저장하지 않음</li><li>NER 응답이 3초를 넘으면 경고</li></ul></div>
+    <div><h3>논문</h3><p>「생성형 AI 프롬프트 개인정보 보호를 위한 이중 탐지·마스킹 시스템: <span class="nb">PreSend Guard」</span></p><p>한국정보처리학회 ACK 2026,<br>저자 5명 중 두 번째</p><p>가상 문장 200개에 정규표현식만 쓴 결과<br>정밀도 0.960, 전체 재현율 0.276<br>(형식이 있는 정보는 재현율 0.792)</p><p>NER을 결합한 성능은 아직 측정 전입니다.</p></div>
+    <div class="mine"><h3>나의 역할</h3><ul><li>브랜딩, 로그인, 대시보드 화면</li><li>회원가입, 인증, 문의, 조회 API</li><li>DB 설계와 API 규격 문서화</li><li>라즈베리파이 OLED 경고 연동</li></ul></div>
+  </div>
+  <div class="facts one"><div><h3>통합 단계에서 멈춘 시스템을 되살린 방법</h3><p>OLED 미인식, HTTPS 혼합 콘텐츠 차단, 응답 지연이 한꺼번에 겹쳤습니다.</p><p>증상마다 고치는 대신 화면, DB 이력, 하드웨어 출력을 계층으로 나누고 입출력 스키마와 로그를 고정했습니다.</p><p>그 뒤로는 어느 모듈이 원인인지 바로 가려낼 수 있었습니다.</p></div></div>
+  <dl class="meta"><div><dt>기간</dt><dd>2026.01–12</dd></div><div><dt>팀</dt><dd>NEXUS, 4명</dd></div><div><dt>대외 활동</dt><dd>한이음 드림업 수행, 2026 한이음 공모전 출품</dd></div><div><dt>기술</dt><dd>React, Vite, Recharts, Java 17, Spring Boot, Spring Security, JPA, MySQL, FastAPI, KPF-BERT-NER, Raspberry Pi 5</dd></div></dl>
+  <div class="links"><a href="https://github.com/GIT-NEXUS/PreSend-Guard-Frontend">프론트엔드</a><a href="https://github.com/GIT-NEXUS/PreSend-Guard-login">로그인 서버</a><a href="https://github.com/Painless-Bot/brandingpage">브랜딩 페이지</a></div>
+  <nav class="next" aria-label="다른 프로젝트"><a href="#projects">프로젝트 목록</a><a href="#guider">다음 프로젝트 <b>Guider</b></a></nav>
+</div></section>
 
-<div class="jumbotron text-center">
-    <h1>JCY's Portfolio</h1> 
-    <p>성장하는 즐거움을 추구하는 백엔드 개발자 지망생</p> 
-</div>
+<section class="pj" id="db"><div class="wrap">
+  <header>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg><small>데이터베이스 프로젝트</small>장학·졸업 요건 진단</h2>
+    <p>클래스룸 성적을 붙여 넣으면 장학금 자격과 졸업 요건을 채웠는지 판정해 주는 웹사이트입니다.</p>
+  </header>
+  <div class="fast">
+    <h3>대시보드 판정 쿼리를 11.8초에서 0.03초로 줄였습니다</h3>
+    <div class="r"><span>개선 전</span><div class="b">11,837ms</div></div>
+    <div class="r"><span>개선 후</span><div class="s"><i></i>약 30ms</div></div>
+    <p>가상 학생 2,000명, 수강 기록 8.7만 건에서 학생 한 명의 대시보드에 필요한 판정 쿼리 합계</p>
+  </div>
+  <div class="pair">
+    <figure><div class="shot"><button type="button"><img loading="lazy" src="img/db-home.webp" width="1600" height="1000" alt="졸업 이수학점, 평점, 미충족 항목, 지원 가능 장학금을 보여 주는 학생 대시보드"></button></div><figcaption>학생 대시보드. 화면 속 학생은 가상 인물입니다.</figcaption></figure>
+    <figure><div class="shot"><button type="button"><img loading="lazy" src="img/db-grad.webp" width="1600" height="1000" alt="영역별 이수 학점과 빠진 필수과목을 보여 주는 졸업요건 화면"></button></div><figcaption>졸업까지 남은 학점과 빠진 필수과목</figcaption></figure>
+  </div>
+  <figure class="main"><div class="shot"><button type="button"><img loading="lazy" src="img/db-erd.webp" width="2000" height="1348" alt="학생, 학과, 과목, 수강, 졸업요건, 장학금의 관계를 그린 ERD"></button></div><figcaption>ERD. 그림을 누르면 크게 볼 수 있습니다.</figcaption></figure>
+  <div class="facts">
+    <div><h3>문제</h3><p>졸업 요건은 학번마다 다르고 장학금 기준도 여러 개라, 학생이 직접 따져 보기 어렵습니다.</p></div>
+    <div><h3>해결</h3><ul><li>뷰 10개, 트리거 8개로 규칙 판정</li><li>성적이 바뀌면 바로 다시 계산</li><li>수강 계획 시뮬레이션과 과목 추천</li><li>담당자용 학생 관리와 통계</li></ul></div>
+    <div class="mine"><h3>나의 역할</h3><ul><li>ERD 설계와 정규화</li><li>초기 구현과 설계 문서</li><li>저장소 관리와 개편 작업 병합</li></ul></div>
+  </div>
+  <dl class="meta"><div><dt>기간</dt><dd>2026.11–12</dd></div><div><dt>기술</dt><dd>Python, Flask, Jinja2, MySQL 8, Bootstrap (학교 서버용 PHP, Oracle 판 별도)</dd></div><div><dt>AI 활용</dt><dd>11월 17일 이후 기능 구현에 Claude 사용</dd></div></dl>
+  <div class="links"><a href="https://github.com/Painless-Bot/DB_3">GitHub</a><a href="https://github.com/Painless-Bot/DB_3/blob/main/docs/DB_DESIGN.md">DB 설계 문서</a></div>
+  <nav class="next" aria-label="다른 프로젝트"><a href="#projects">프로젝트 목록</a><a href="#presend">처음 프로젝트 <b>PreSend Guard</b></a></nav>
+</div></section>
 
-<div id="about" class="container-fluid">
-    <div class="row">
-        <div class="col-sm-8">
-            <h2>About Me</h2>
-            <p style="font-size: 1.2em; color: #777;"><strong>Hello, I'm JCY!<br>안녕하세요, 정찬영입니다!</strong></p>
-            <div class="row" style="margin-top: 30px;">
-                <div class="col-xs-6 col-md-4">
-                    <p style="color: #5a5b5c;"><span class="glyphicon glyphicon-calendar"></span> <strong>BIRTH</strong></p>
-                    <p>2003. 08. 22</p>
-                </div>
-                <div class="col-xs-6 col-md-4">
-                    <p style="color: #636566;"><span class="glyphicon glyphicon-user"></span> <strong>MBTI</strong></p>
-                    <p>ISTJ</p>
-                </div>
-                <div class="col-xs-6 col-md-4">
-                    <p style="color: #636566;"><span class="glyphicon glyphicon-map-marker"></span> <strong>LOCATION</strong></p>
-                    <p>CHANGWON / SEJONG</p>
-                </div>
-            </div>
-            <br>
-            <div style="background-color: #f1f4f7; padding: 25px; border-radius: 10px; border-left: 5px solid #636566;">
-                <p style="margin-bottom: 0;">
-                    "데이터를 효율적으로 다루는 <strong>백엔드 기술</strong>에 열정이 있습니다. <br>
-                    안정적인 시스템을 설계하고 협업을 통해 함께 성장하는 것을 목표로 합니다."<br><br>
-                    "I'm passionate about backend technologies that efficiently handle data. <br>I aim to design stable systems and grow together through collaboration."
-                </p>
-            </div>
-        </div>
-        <div class="col-sm-4 text-center">
-             <img src="wow.jpeg" class="profile-img slideanim" alt="Profile">
-        </div>
-    </div>
-</div>
+<section class="pj" id="guider"><div class="wrap">
+  <header>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-guider"/></svg><small>2026 세종 AX 해커톤 최우수상</small>Guider</h2>
+    <p>“성적은 어디서 확인해?”라고 물으면, AI가 지금 보는 웹페이지에서 눌러야 할 곳을 찾아 표시하는 크롬 확장 프로그램입니다.</p>
+  </header>
+  <figure class="main"><div class="shot"><button type="button"><img loading="lazy" src="img/guider-main.webp" width="1600" height="853" alt="정부24 화면에서 주민등록등본을 떼는 순서를 1번, 2번으로 짚어 주는 Guider 소개 그림"></button></div><figcaption>해커톤 부스 포스터에 쓴 소개 그림</figcaption></figure>
+  <div class="nums"><div><b>79%</b>평균 완료 시간 감소</div><div><b>100%</b>과제 성공률</div><div><b>0.4회</b>평균 오클릭</div><div><b>4.6/5</b>사용자 만족도</div></div>
+  <p class="src">50명 대상 팀 테스트 결과, 해커톤 부스 포스터 기준</p>
+  <div class="facts">
+    <div><h3>문제</h3><p>사용자는 기능을 몰라서가 아니라, 지금 화면에서 어디를 눌러야 하는지 몰라서 막힙니다.</p><p>처음 접하는 공공, 대학, 병원, 금융 사이트에서 특히 그렇습니다.</p></div>
+    <div><h3>해결</h3><ul><li>질문과 화면 요소를 AI로 분석</li><li>눌러야 할 위치를 단계별로 강조</li><li>사이트 수정과 사전 설정 불필요</li><li>클릭은 사용자가 직접 판단</li></ul></div>
+    <div class="mine"><h3>나의 역할</h3><ul><li>단축키와 사이트 접근 권한 설정</li><li>서버 메모리 캐시 시안 구현</li><li>되묻는 선택지 UI 시안 구현</li></ul></div>
+  </div>
+  <dl class="meta"><div><dt>기간</dt><dd>2026.07–11</dd></div><div><dt>팀</dt><dd>조홍소, 6명</dd></div><div><dt>기술</dt><dd>React, Vite, Chrome Extension(Manifest V3), Node.js, Express, Redis, Claude API</dd></div></dl>
+  <div class="links"><a href="https://github.com/wonjae1230/Guider">GitHub</a></div>
+  <nav class="next" aria-label="다른 프로젝트"><a href="#projects">프로젝트 목록</a><a href="#ongeul">다음 프로젝트 <b>온글</b></a></nav>
+</div></section>
 
-<div id="skills" class="container-fluid text-center bg-grey">
-    <h2>Skills & Tools</h2>
-    <div class="row slideanim">
-        <div class="col-sm-4">
-            <span class="glyphicon glyphicon-tasks logo-small"></span>
-            <h4>Language</h4>
-            <p>Java, Python, C</p>
-        </div>
-        <div class="col-sm-4">
-            <span class="glyphicon glyphicon-globe logo-small"></span>
-            <h4>Backend</h4>
-            <p>Spring Boot, MySQL</p>
-        </div>
-        <div class="col-sm-4">
-            <span class="glyphicon glyphicon-wrench logo-small"></span>
-            <h4>Tools</h4>
-            <p>Git, VS Code, IntelliJ</p>
-        </div>
-    </div>
-</div>
+</main>
 
-<div id="portfolio" class="container-fluid text-center">
-    <h2>Experiences</h2><br>
-    <div class="row slideanim">
-        <div class="col-sm-4">
-            <div class="thumbnail">
-                <img src="devblog.jpeg" alt="Velog">
-                <div class="caption">
-                    <h3>개발 블로그</h3>
-                    <p>학습한 내용을 기록하고 공유합니다.</p>
-                    <p><a href="https://velog.io/@bitty2003/posts" target="_blank" class="btn btn-primary" role="button">View Blog</a></p>
-                </div>
-            </div>
-        </div>
-        <div class="col-sm-4">
-            <div class="thumbnail">
-                <img src="codeclub.jpeg" alt="Code Club">
-                <div class="caption">
-                    <h3>코드 클럽</h3>
-                    <p>2025-1 코딩 교육 봉사 활동</p>
-                    <p><span class="label label-default">Education</span></p>
-                </div>
-            </div>
-        </div>
-        <div class="col-sm-4">
-            <div class="thumbnail">
-                <img src="metaverse.jpeg" alt="Metaverse">
-                <div class="caption">
-                    <h3>메타버스 6기</h3>
-                    <p>웹 개발 및 실무 프로젝트 경험</p>
-                    <p><span class="label label-default">Project</span></p>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<footer id="contact"><div class="wrap"><p><a href="mailto:bitty20030822@gmail.com">bitty20030822@gmail.com</a></p><div class="links"><button type="button" id="copy">이메일 복사</button><a href="https://github.com/Painless-Bot">github.com/Painless-Bot</a><a href="#home">첫 화면으로</a></div></div></footer>
 
-<div id="contact" class="container-fluid bg-grey">
-    <h2 class="text-center">Contact</h2>
-    <div class="row">
-        <div class="col-sm-5">
-            <p>언제든 연락 주시면 감사하겠습니다.</p>
-            <p><span class="glyphicon glyphicon-envelope"></span> bitty20030822@g.hongik.ac.kr</p>
-            <p><span class="glyphicon glyphicon-phone"></span> 010-8363-0725</p>
-        </div>
-        <div class="col-sm-7 slideanim">
-            <div class="row">
-                <div class="col-sm-6 form-group">
-                    <input class="form-control" placeholder="Name" type="text" required>
-                </div>
-                <div class="col-sm-6 form-group">
-                    <input class="form-control" placeholder="Email" type="email" required>
-                </div>
-            </div>
-            <textarea class="form-control" placeholder="Message" rows="5"></textarea><br>
-            <div class="row">
-                <div class="col-sm-12 form-group">
-                    <button class="btn btn-primary pull-right" type="submit">Send Message</button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<footer class="container-fluid text-center" style="background-color: #2c3e50; color: white;">
-    <a href="#myPage" title="To Top" style="color: white;">
-        <span class="glyphicon glyphicon-chevron-up"></span>
-    </a>
-    <p style="margin-top: 20px;">&copy; 2026 JCY. All Rights Reserved.</p>
-</footer>
+<dialog id="zoom" aria-label="크게 보기"><form method="dialog"><button>닫기</button></form><img id="big" alt=""></dialog>
 
 <script>
-$(document).ready(function(){
-  // 부드러운 스크롤 효과
-  $(".navbar a, footer a[href='#myPage']").on('click', function(event) {
-    if (this.hash !== "") {
-      event.preventDefault();
-      var hash = this.hash;
-      $('html, body').animate({
-        scrollTop: $(hash).offset().top
-      }, 900, function(){
-        window.location.hash = hash;
-      });
-    }
-  });
-  
-  // 애니메이션 효과
-  $(window).scroll(function() {
-    $(".slideanim").each(function(){
-      var pos = $(this).offset().top;
-      var winTop = $(window).scrollTop();
-        if (pos < winTop + 600) {
-          $(this).addClass("slide");
-        }
-    });
-  });
-})
-</script>
+{
+  const $=i=>document.getElementById(i), z=$('zoom');
+  $('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText('bitty20030822@gmail.com')}catch{ok=0}
+    $('copy').textContent=ok?'복사했습니다':'주소를 직접 선택해 주세요';setTimeout(()=>$('copy').textContent='이메일 복사',2000)};
 
+  // 상세 화면: #orbit처럼 프로젝트 이름이 주소에 있으면 그 프로젝트만 보인다
+  const go=()=>{const t=$(location.hash.slice(1));if(t&&t.id==='contact'&&document.querySelector('.pj:not([hidden])')&&document.querySelector('.home[hidden]')){t.scrollIntoView();return}
+    const d=t&&t.classList.contains('pj');
+    document.querySelectorAll('.home').forEach(e=>e.hidden=!!d);
+    document.querySelectorAll('.pj').forEach(e=>e.hidden=e!==t);
+    if(d)scrollTo(0,0);else if(t&&t.id!=='home')t.scrollIntoView();else scrollTo(0,0)};
+  addEventListener('hashchange',go);go();
+
+  const root=document.documentElement,mb=$('mode'),name=()=>mb.textContent=root.dataset.mode==='dark'?'화이트':'블랙',
+    flip=()=>{root.dataset.mode=root.dataset.mode==='dark'?'light':'dark';name();try{localStorage.setItem('mode',root.dataset.mode)}catch{}};
+  mb.onclick=()=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(flip):flip();name();
+  document.querySelectorAll('.shot button').forEach(b=>{const m=b.firstElementChild;b.setAttribute('aria-label','크게 보기: '+m.alt);
+    b.onclick=()=>{$('big').src=m.src;$('big').alt=m.alt;$('big').className=m.height>m.width?'tall':'';z.showModal()}});
+  z.onclick=e=>{if(e.target===z)z.close()};
+
+  // 스크롤해서 화면에 들어온 요소를 하나씩 띄운다. 움직임 줄이기 설정에서는 그대로 보인다
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const io=new IntersectionObserver(es=>{let n=0;for(const {isIntersecting:v,target:e} of es)if(v){io.unobserve(e);
+      e.style.transitionDelay=n+++'00ms';e.classList.add('in');setTimeout(()=>{e.classList.remove('rv','in');e.style.transitionDelay=''},1600)}},{rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.rail>h2,.rows li,.certs figure,.life li,.pj header,.pj figure,.pj .facts>div,.flow li,.try,.fast,.nums>*').forEach(e=>{e.classList.add('rv');io.observe(e)})}
+
+  // PreSend Guard 체험판: 논문 표 1, 표 2의 점수와 3.4절 마스킹 규칙
+  const st=s=>s.replace(/\d/g,'*');
+  const R=[['주민등록번호',40,/(?<!\d)(\d{6})(-?)([1-8]\d{6})(?!\d)/g,(m,a,h,b)=>a+h+st(b)],
+    ['카드번호',20,/(?<!\d)(\d{4})([- ]\d{4}[- ]\d{4}[- ]\d{4})(?!\d)/g,(m,a,b)=>a+st(b)],
+    ['전화번호',20,/(?<!\d)(01[016789]|0[2-6]\d?)([-. ]?\d{3,4}[-. ]?\d{4})(?!\d)/g,(m,a,b)=>a+st(b)]];
+  const run=()=>{let t=$('pii').value,sc=0,hit=[];
+    for(const [n,p,re,f] of R){let c=0;t=t.replace(re,(...a)=>{c++;return f(...a)});if(c){sc+=c*p;hit.push(n+' '+c+'건')}}
+    const k=sc>=40?2:sc>0?1:0;
+    $('lv').textContent=['낮음 (LOW)','주의 (MEDIUM)','높음 (HIGH)'][k];
+    $('out').style.setProperty('--lv',['#dff1e4','#ffe08a','#ffb3a1'][k]);
+    $('why').textContent=k?hit.join(', ')+' 탐지, 위험 점수 '+sc+'점':'탐지된 개인정보가 없습니다.';
+    $('msk').textContent=t;
+    $('act').textContent=['원본을 그대로 보냅니다.','전송을 멈추고, 수정할지 가려서 보낼지 원본을 보낼지 묻습니다.','가린 문장으로 보내도록 권하고, 마지막 선택은 사용자에게 맡깁니다.'][k]};
+  $('pii').oninput=run;
+  document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{$('pii').value=b.dataset.s;run()});
+  run();
+}
+</script>
 </body>
 </html>
